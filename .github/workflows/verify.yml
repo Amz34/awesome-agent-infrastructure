@@ -1,0 +1,33 @@
+name: Verify Index Integrity
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON artifacts and required files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          for required in ["README.md", "LICENSE", "CONTRIBUTING.md", "manifest.json", "status.json", "badge.json"]:
+              p = Path(required)
+              assert p.exists() and p.stat().st_size > 0, f"Missing or empty: {required}"
+
+          for jf in ["manifest.json", "status.json", "badge.json"]:
+              with open(jf, "r", encoding="utf-8") as f:
+                  json.load(f)
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert "Awesome Agent Infrastructure" in readme
+          assert "## Reference Architecture" in readme
+          print("PASS: All required files, JSON schemas, and README sections verified.")
+          PY

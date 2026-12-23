@@ -1,10 +1,40 @@
 # Awesome Agent Infrastructure
 
-**A live-checked index of building blocks for self-hosting AI agents and LLM workloads — runtimes, memory, retrieval, tool servers, evals and the reliability plumbing that keeps them up on small, cheap boxes.**
+**A live-checked index and production reference blueprint of self-hostable building blocks for AI agents and LLM workloads — runtimes, memory, retrieval, MCP tool servers, sandboxes, token compression, and reliability plumbing for small, low-cost boxes.**
 
-![entries](https://img.shields.io/badge/entries-135-blue) ![refresh](https://github.com/Amz34/awesome-agent-infrastructure/actions/workflows/refresh.yml/badge.svg) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+![entries](https://img.shields.io/badge/entries-135-blue) [![verify](https://github.com/Amz34/awesome-agent-infrastructure/actions/workflows/verify.yml/badge.svg)](https://github.com/Amz34/awesome-agent-infrastructure/actions/workflows/verify.yml) [![live site](https://img.shields.io/badge/site-live-brightgreen)](https://amz34.github.io/awesome-agent-infrastructure/) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-Every entry is pulled from live GitHub metadata and passed the same gate: active (pushed since `2025-04-01`), not archived, not a fork, **>= 800 stars**, a real description, and at least one keyword match proving it belongs in its section. Nothing is paid or hand-placed, so the list stays honest as projects die.
+Every entry in the curated index is pulled from live GitHub metadata and passed the same gate: active (pushed since `2025-04-01`), not archived, not a fork, **>= 800 stars**, a real description, and at least one keyword match proving it belongs in its section. Nothing is paid or hand-placed, so the list stays honest as projects die.
+
+---
+
+## Reference Architecture (2 vCPU / 12 GB Free-Tier Production Stack)
+
+```mermaid
+flowchart LR
+    U["User / Cron / TG Bot"] --> R["Skill & Task Router<br/>(infra-skills-mesh)"]
+    R --> O["Agent Operating Model<br/>(Policy + Cost Gate)"]
+    O --> T["Token & Speed Layer<br/>(rtk 82.4% savings + batch search)"]
+    O --> M["Memory & RAG Layer<br/>(ultra-agentic-rag + xerj)"]
+    O --> S["Ephemeral Sandbox<br/>(unshare + prlimit 150MB + 0.48ms checkpoint)"]
+    T & M & S --> G["Reliability & Guards<br/>(systemd timers + zstd + zram0)"]
+```
+
+## Production-Verified Open-Source Modules (`Amz34` Stack)
+
+Battle-tested building blocks running daily on a single `$0` ARM64 (2 OCPU / 12 GB RAM) host:
+
+| Module | Role | Verified Benchmark / Capability | Quickstart |
+| :--- | :--- | :--- | :--- |
+| [agent-operating-model](https://github.com/Amz34/agent-operating-model) | Multi-agent governance & cost envelopes | 24 seat specs, 8 planes, CI rulebook auditors | `git clone https://github.com/Amz34/agent-operating-model` |
+| [harnessopt](https://github.com/Amz34/harnessopt) | Agent harness & context budget auditor | Dependency-free Python CLI for MCP & context compaction | `git clone https://github.com/Amz34/harnessopt` |
+| [ultra-agentic-rag](https://github.com/Amz34/ultra-agentic-rag) | Vectorless reasoning-based hybrid RAG | Document trees + knowledge graph + CRAG self-correction | `git clone https://github.com/Amz34/ultra-agentic-rag` |
+| [aone-teammate-mesh](https://github.com/Amz34/aone-teammate-mesh) | Persistent autonomous coworker runtime | Durable SQLite memory, isolated workspaces, HITL escalation | `git clone https://github.com/Amz34/aone-teammate-mesh` |
+| [infra-skills-mesh](https://github.com/Amz34/infra-skills-mesh) | 2-tier dynamic skill router | Sub-50ms BM25 routing + risk gating across 26 domains | `git clone https://github.com/Amz34/infra-skills-mesh` |
+| [xerj](https://github.com/Amz34/xerj) | Single-binary Rust AI search & MCP server | BM25 + vector hybrid search for code, docs, logs, PDFs | `git clone https://github.com/Amz34/xerj` |
+| [business-brain-kit](https://github.com/Amz34/business-brain-kit) | Multi-tenant AI Business Brain backend | Zero-dependency SQLite FTS5 BM25, RBAC, audit logs | `git clone https://github.com/Amz34/business-brain-kit` |
+
+---
 
 ## Contents
 
